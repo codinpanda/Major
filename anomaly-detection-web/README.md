@@ -23,9 +23,9 @@ A browser-based health monitoring dashboard that detects stress anomalies from w
 | Architecture | Stacked hybrid: 2-layer LSTM (64 units) followed by 2-layer GRU (64 units), dense head |
 | Loss | Focal loss |
 | Training | Subjects S2-S6, with noise, channel dropout and time-warp augmentation |
-| Test | Held-out subject S7 (729 windows) |
+| Evaluation | Subject S7, not used to fit the weights (729 windows) |
 
-**Results on the held-out subject S7** (from `notebooks/model_training.ipynb`):
+**Results on subject S7** (from `notebooks/model_training.ipynb`):
 
 | Metric | Value |
 |---|---|
@@ -35,7 +35,7 @@ A browser-based health monitoring dashboard that detects stress anomalies from w
 | Stress class precision / recall / F1 | 0.87 / 0.94 / 0.90 |
 | Baseline class precision / recall / F1 | 0.96 / 0.93 / 0.94 |
 
-These come from a single held-out subject, so treat them as a proof of concept rather than a clinical claim. Leave-one-subject-out evaluation across all WESAD subjects is the natural next step.
+These numbers are probably optimistic: S7 is a single subject, and it was also used for early stopping and for choosing the decision threshold. Treat them as a proof of concept rather than a clinical claim. Leave-one-subject-out evaluation across all WESAD subjects, with a separate validation subject, is the natural next step.
 
 ## Tech stack
 
@@ -81,7 +81,7 @@ See `docs/` for the project report, component reference and development guide.
 ## Limitations
 
 - The dashboard uses simulated data by default; live smartwatch input needs the WebSocket relay and a companion app (see `docs/WATCH_CONNECTIVITY_GUIDE.md`).
-- Evaluated on one held-out subject of a lab-collected dataset; real-world performance may differ.
+- Evaluated on one subject of a lab-collected dataset; real-world performance may differ.
 - This is a research prototype, not a medical device.
 
 ## Author
